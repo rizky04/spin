@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin Studio - Random Picker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>Spin Studio</strong>
+          <span>Free random picker & decision maker</span>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a href="#builder">Builder</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-grid" id="builder">
+        <section class="panel wheel-panel">
+          <div class="wheel-stage">
+            <canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
+            <div class="stage-actions">
+              <button class="ghost-btn fullscreen-btn" id="fullscreenButton" type="button">Fullscreen</button>
+            </div>
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel-frame">
+              <div class="wheel" id="wheel"></div>
+              <button class="spin-btn" id="spinButton" type="button">SPIN</button>
+            </div>
+          </div>
+
+          <div class="winner-card">
+            <div>
+              <p class="eyebrow">Previous Winner</p>
+              <h2 id="winnerText">No winners yet...</h2>
+            </div>
+            <button class="ghost-btn" id="removeWinner" type="button">Remove Winner</button>
+          </div>
+
+          <div class="winner-toast" id="winnerToast" aria-live="polite" aria-atomic="true">
+            <p class="winner-toast-label">Pemenang</p>
+            <h3 id="winnerToastText">No winners yet...</h3>
+          </div>
+        </section>
+
+        <aside class="panel editor-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Name List</p>
+            <h1>Buat pilihan, lalu putar rodanya</h1>
+            <p>
+              Masukkan nama, hadiah, menu, atau keputusan apa pun. Tampilan ini terinspirasi
+              dari gaya SpinDeWheel, tapi dibuat ulang dengan HTML, CSS, dan JavaScript ringan.
+            </p>
+          </div>
+
+          <label class="field-label" for="entries">Enter names here</label>
+          <div class="import-box">
+            <label class="import-btn" for="excelFile">Import Excel / CSV</label>
+            <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden />
+            <p class="import-help" id="importStatus">Upload file Excel atau CSV untuk mengisi daftar otomatis.</p>
+          </div>
+          <textarea id="entries" class="entries-input" spellcheck="false">Morning Stretch
+Drink Water
+Go for a Walk
+Read for 15 Minutes
+Quick Workout
+Plan Your Day
+Clean Your Desk
+Snack Break
+Call a Friend
+Listen to Music
+Write in Journal
+Do a Hobby
+Take a Nap
+Relax & Breathe</textarea>
+
+          <div class="toolbar">
+            <button class="ghost-btn" id="addSample" type="button">Acak Contoh</button>
+            <button class="ghost-btn" id="shuffleEntries" type="button">Shuffle</button>
+            <button class="ghost-btn" id="clearEntries" type="button">Clear</button>
+          </div>
+
+          <div class="stats-row">
+            <div>
+              <span class="stat-label">Entries</span>
+              <strong id="entryCount">14</strong>
+            </div>
+            <div>
+              <span class="stat-label">Winner</span>
+              <strong id="winnerLabel">Belum ada</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-block" id="features">
+        <div class="section-copy">
+          <p class="eyebrow">How it works</p>
+          <h2>Wheel spinner yang sederhana, cepat, dan tetap terasa premium</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span>01</span>
+            <h3>Tambahkan daftar</h3>
+            <p>Tulis nama atau opsi langsung di panel kiri. Setiap baris akan menjadi satu segmen roda.</p>
+          </article>
+          <article class="feature-card">
+            <span>02</span>
+            <h3>Putar roda</h3>
+            <p>Tombol tengah memberi animasi putaran panjang supaya momen hasil terasa lebih seru.</p>
+          </article>
+          <article class="feature-card">
+            <span>03</span>
+            <h3>Pilih ulang</h3>
+            <p>Pemenang bisa dihapus dari daftar lalu Anda bisa spin lagi untuk ronde berikutnya.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block faq-block" id="faq">
+        <div class="section-copy">
+          <p class="eyebrow">FAQ</p>
+          <h2>Pertanyaan yang biasanya muncul</h2>
+        </div>
+        <div class="faq-list">
+          <article>
+            <h3>Apakah website ini mirip dengan referensi?</h3>
+            <p>Ya, struktur utamanya serupa: editor daftar, roda besar, tombol spin, dan bagian informasi di bawah.</p>
+          </article>
+          <article>
+            <h3>Apakah ini hanya HTML dan CSS?</h3>
+            <p>Layout dan styling dibuat dengan HTML/CSS. Saya tambahkan JavaScript kecil agar roda benar-benar bisa berputar.</p>
+          </article>
+          <article>
+            <h3>Apakah bisa dikembangkan lagi?</h3>
+            <p>Bisa. Kita bisa lanjutkan dengan suara, modal hasil, penyimpanan local, atau mode fullscreen.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
